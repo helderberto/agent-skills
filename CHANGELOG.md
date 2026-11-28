@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.19.3] - 2026-11-28
+
+With GitHub as the tracker, `build` finds the next ticket on a feature branch. A ticket there stays open until the PR merges, so its dependents looked blocked.
+
+### Fixed
+
+- The GitHub tracker counts a ticket as done once every box in its body is ticked, as well as when it's closed. Rerun `/hb:setup github` to refresh `.specs/issue-tracker.md`
+
 ## [4.19.2] - 2026-11-28
 
 `review`, `setup`, `to-spec`, and `to-tickets` show up on skills.sh again. Their descriptions had an unquoted `: `, which strict YAML rejects.
@@ -830,7 +838,8 @@ Bug fixes surfaced by a full skill-eval hardening pass (each skill run under eva
 
 **Full Changelog**: https://github.com/helderberto/agent-skills/commits/v0.1.0
 
-[Unreleased]: https://github.com/helderberto/agent-skills/compare/v4.19.2...HEAD
+[Unreleased]: https://github.com/helderberto/agent-skills/compare/v4.19.3...HEAD
+[4.19.3]: https://github.com/helderberto/agent-skills/compare/v4.19.2...v4.19.3
 [4.19.2]: https://github.com/helderberto/agent-skills/compare/v4.19.1...v4.19.2
 [4.19.1]: https://github.com/helderberto/agent-skills/compare/v4.19.0...v4.19.1
 [4.19.0]: https://github.com/helderberto/agent-skills/compare/v4.18.0...v4.19.0
