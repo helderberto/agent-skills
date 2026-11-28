@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.19.2] - 2026-11-28
+
+`review`, `setup`, `to-spec`, and `to-tickets` show up on skills.sh again. Their descriptions had an unquoted `: `, which strict YAML rejects.
+
+### Fixed
+
+- The four descriptions are now quoted, so strict YAML parsers accept them
+
+### Added
+
+- `scripts/frontmatter.sh` runs in `check.sh` and fails on any skill whose frontmatter isn't strict YAML; `claude plugin validate` misses this case
+
 ## [4.19.1] - 2026-11-28
 
 `AGENTS.md` keeps only rules for work on this repo, which cuts it from 133 lines to 37.
@@ -818,7 +830,8 @@ Bug fixes surfaced by a full skill-eval hardening pass (each skill run under eva
 
 **Full Changelog**: https://github.com/helderberto/agent-skills/commits/v0.1.0
 
-[Unreleased]: https://github.com/helderberto/agent-skills/compare/v4.19.1...HEAD
+[Unreleased]: https://github.com/helderberto/agent-skills/compare/v4.19.2...HEAD
+[4.19.2]: https://github.com/helderberto/agent-skills/compare/v4.19.1...v4.19.2
 [4.19.1]: https://github.com/helderberto/agent-skills/compare/v4.19.0...v4.19.1
 [4.19.0]: https://github.com/helderberto/agent-skills/compare/v4.18.0...v4.19.0
 [4.18.0]: https://github.com/helderberto/agent-skills/compare/v4.17.0...v4.18.0
