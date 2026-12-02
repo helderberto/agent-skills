@@ -28,6 +28,8 @@ Resolve the input first. A ticket key or `#42` → read it through `.specs/issue
 
 **Size**: S = one commit, no spec. M = one ticket. L = spec + tickets. **One-way doors** (schema, public API, data migration) bump the size one step: S → M, M → L. An L entry is always `/hb:grill`, whatever the class.
 
+**Ticket labels:** the input is a ticket with acceptance criteria → check it's labelled right before routing. `agent-ready` needs every box checkable by an agent, blockers set, and an out-of-scope line. A `Human:` box makes it `hitl`. A ticket mixing both → `Next: /hb:to-tickets <ticket>` to split it. Wrong label → name the fix; change it only once the user confirms.
+
 Anything outside the table (an audit, a prose fix, a new skill) → say it in plain words; model skills route themselves.
 
 Answer in two lines:
