@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-02
+
+`zoom-out` is now `sketch`. It picks the smallest visual that answers the question, from pseudocode to a single HTML page.
+
+### Changed
+
+- **Breaking:** `/hb:zoom-out` is renamed to `/hb:sketch`
+- `sketch` picks a visual for the question: pseudocode, call tree, component tree, file tree, Mermaid, diff block, full code, or one HTML file it opens for you
+
 ## [4.19.3] - 2026-11-28
 
 With GitHub as the tracker, `build` finds the next ticket on a feature branch. A ticket there stays open until the PR merges, so its dependents looked blocked.
@@ -838,7 +847,8 @@ Bug fixes surfaced by a full skill-eval hardening pass (each skill run under eva
 
 **Full Changelog**: https://github.com/helderberto/agent-skills/commits/v0.1.0
 
-[Unreleased]: https://github.com/helderberto/agent-skills/compare/v4.19.3...HEAD
+[Unreleased]: https://github.com/helderberto/agent-skills/compare/v5.0.0...HEAD
+[5.0.0]: https://github.com/helderberto/agent-skills/compare/v4.19.3...v5.0.0
 [4.19.3]: https://github.com/helderberto/agent-skills/compare/v4.19.2...v4.19.3
 [4.19.2]: https://github.com/helderberto/agent-skills/compare/v4.19.1...v4.19.2
 [4.19.1]: https://github.com/helderberto/agent-skills/compare/v4.19.0...v4.19.1

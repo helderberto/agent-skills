@@ -178,7 +178,7 @@ Focused capabilities the agent applies based on the task; both-tier ones are als
 | [`handoff`](skills/handoff/SKILL.md)           | Compact the current conversation into a handoff doc for a fresh agent                                                               |
 | [`teach`](skills/teach/SKILL.md)               | Stateful teaching workspace — lessons, references, learning records tied to a mission                                               |
 | [`wait-what`](skills/wait-what/SKILL.md)       | Last message didn't land — re-pitch it with context, in Simplified Technical English and glossary terms                             |
-| [`zoom-out`](skills/zoom-out/SKILL.md)         | Explain code with visual diagrams and analogies                                                                                     |
+| [`sketch`](skills/sketch/SKILL.md)             | Explain code or a design with the smallest visual                                                                                   |
 | [`create-skill`](skills/create-skill/SKILL.md) | Author a new skill with proper structure                                                                                            |
 | [`revise`](skills/revise/SKILL.md)             | Restructure or polish any existing text, commit and PR messages included (cut, collapse, typos, dashes, filler)                    |
 | [`draft`](skills/draft/SKILL.md)               | Typed: write an article from a blank page: interview for raw fragments, then shape them into a draft block by block, and revise it |

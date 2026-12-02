@@ -130,7 +130,7 @@ OpenCode uses a **skill-driven execution model** — the agent reads this file p
 | Design or improve a module's interface  | `codebase-design`                              |
 | Architectural friction in codebase      | suggest `/hb:architecture-audit`               |
 | Prototype a design (logic demo or UI)   | `prototype`                                    |
-| Explain code or codebase area           | `zoom-out`                                     |
+| Explain code or codebase area           | `sketch`                                       |
 | Build or refactor a UI component/page   | `frontend-ui-engineering`                      |
 | Code at a trust boundary (auth, input, external API) | `harden`                          |
 | Full pre-ship review (parallel reviewers) | suggest `/hb:review`                         |
