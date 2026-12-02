@@ -67,7 +67,14 @@ Each ticket: thin vertical slice through all layers (schema → service → API 
 
 **Acceptance criteria:** checkbox list of atomic, verifiable conditions. Each must name a test file/name, a shell command, or a file+content to verify. No prose-only conditions. Test: "Can an agent verify by reading files, running a command, or checking a test?"
 
-**`hitl` label:** tickets run AFK by default. Label a ticket `hitl` only when a human must act mid-build: a design call, manual setup, credentials, access to an external service. A parallel build stops before each one.
+**Labels:** every ticket gets exactly one.
+
+- `agent-ready`: an agent can finish it alone, from the ticket, its spec, and the code. The default.
+- `hitl`: a human must act: a design call, manual setup, credentials, access to an external service, a sign-off. A parallel build stops before each one.
+
+Never mix the two in one ticket: an agent skips a `hitl` ticket, so its code waits for a person. Human steps go in their own `hitl` ticket, each box starting with `Human:`. The code ticket stays `agent-ready`, blocked by the `hitl` one only when it needs that step's result.
+
+**One check per box:** a box is checked by an agent (test, command, file) or by a person (`Human:`), never both. "Unit tests plus an e2e against the real service" is two boxes.
 
 **Layer-by-layer exception:** if complex schema changes underpin all modules and no story stands alone, build data foundation first, then slice vertically.
 
@@ -85,7 +92,7 @@ Count "modules touched" by scanning the spec's New Modules and Schema Changes se
 
 ### 5. Approve the granularity
 
-Present the breakdown (title, stories covered, acceptance criteria, blocked-by, `hitl`) and ask: proceed (Recommended), merge tickets, or split a ticket. Iterate until approved. GitHub or Jira → name it in the question: approval covers creating the issues.
+Present the breakdown (title, stories covered, acceptance criteria, blocked-by, label) and ask: proceed (Recommended), merge tickets, or split a ticket. Iterate until approved. GitHub or Jira → name it in the question: approval covers creating the issues.
 
 ### 6. Publish tickets
 
@@ -108,7 +115,7 @@ Durable decisions that apply across all tickets:
 
 **Blocked by**: None — can start immediately <!-- later tickets: "Ticket 1" etc. -->
 
-**Labels**: hitl <!-- only for the exceptions above; omit the line otherwise -->
+**Labels**: agent-ready <!-- or hitl, per the rules above -->
 
 ### What it delivers
 
@@ -118,6 +125,10 @@ Concise description of this vertical slice — end-to-end behavior, not layer-by
 
 - [ ] Atomic, testable condition
 - [ ] Another testable condition
+
+### Out of scope
+
+What this ticket leaves to other tickets or the spec's Out of Scope, so an agent doesn't build it. One line; omit when nothing is near.
 
 ---
 

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-02
+
+Tickets say who can finish them. `to-tickets` labels each `agent-ready` or `hitl` and never mixes the two, so any agent runner can pick up the `agent-ready` ones.
+
+### Added
+
+- `to-tickets` labels every ticket `agent-ready` or `hitl`. Human steps go in their own `hitl` ticket, with `Human:` boxes, and each box is checked by an agent or by a person, never both
+- Each ticket has an Out of scope line
+- `setup` creates the `agent-ready` label beside `hitl`. Rerun `/hb:setup github` to refresh `.specs/issue-tracker.md`
+- `to-adr` finds open tickets the new decision contradicts and proposes rewriting them
+- `triage` checks a ticket's label and sends a mixed one to `to-tickets` to split
+
+### Fixed
+
+- The GitHub tracker lists tickets by label in `jq`, not with `gh issue list --label`, whose search index can lag
+
 ## [5.0.1] - 2026-12-02
 
 With GitHub as the tracker, every ticket got the `hitl` label, so none ran AFK. `to-tickets` labels only the exceptions; the tracker's create command no longer adds it to all of them.
