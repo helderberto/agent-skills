@@ -54,7 +54,7 @@ Model skills that other skills pull in. Reach for them directly in plain words w
 
 ### Standalone
 
-- **`/hb:zoom-out`** — explain code with an analogy and a diagram.
+- **`/hb:sketch`** — explain code or a design with an analogy and the smallest visual.
 - **`/hb:research`** — a background agent reads primary sources and leaves a cited file in `.specs/research/`. Feed it into `/hb:grill`.
 - **`/hb:check`** — lint, types, tests; `--check` writes nothing.
 - **`/hb:commit`** — atomic commits by concern, never a push.

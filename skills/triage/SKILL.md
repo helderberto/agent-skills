@@ -22,7 +22,7 @@ Resolve the input first. A ticket key or `#42` → read it through `.specs/issue
 | Perf | `/hb:debug` (baseline first) | M |
 | Refactor | `/hb:refactor` (characterization tests first) | S–M |
 | Chore | `/hb:check` → `/hb:to-pr` | S |
-| Question / spike | `/hb:zoom-out` · `/hb:research` · `/hb:prototype` | S |
+| Question / spike | `/hb:sketch` · `/hb:research` · `/hb:prototype` | S |
 | Someone's PR | `/hb:code-review <PR>` | S |
 | Comments on my PR | `/hb:feedback` | S |
 
