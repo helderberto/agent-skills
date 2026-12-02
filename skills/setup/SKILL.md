@@ -34,7 +34,12 @@ Never touch committed files: no `AGENTS.md`, `CLAUDE.md`, or `.gitignore` edits.
 
 `.specs/` not ignored → append `.specs/` to `.git/info/exclude`: ignored for this clone, never committed.
 
-GitHub + `hitl` label missing → `gh label create hitl --force`.
+GitHub → create the two labels `to-tickets` applies, if missing:
+
+```bash
+gh label create agent-ready --description "An agent can finish it alone" --force
+gh label create hitl --description "A human must act" --force
+```
 
 ## 4. Done
 
