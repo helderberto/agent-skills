@@ -64,6 +64,10 @@ Most ADRs won't need any of these.
 
 Print the file path and the rendered content. Don't auto-commit — let the user stage it (matches their git rules). The team needs a full ADR on Confluence → suggest `/hb:to-doc --adr <url>`.
 
+### 6. Update contradicted tickets
+
+An open ticket written before this decision may now ask for the opposite. Search open tickets through `.specs/issue-tracker.md`, else `.specs/tickets/`, for boxes the ADR contradicts. List each with the box rewritten to match the ADR, and edit them only once the user confirms. None → say so.
+
 ## Rules
 
 - Title is the decision, not the question. "Use Postgres for write model" — not "Which database for write model?"
