@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.1] - 2026-12-02
+
+With GitHub as the tracker, every ticket got the `hitl` label, so none ran AFK. `to-tickets` labels only the exceptions; the tracker's create command no longer adds it to all of them.
+
+### Fixed
+
+- The GitHub tracker creates tickets without `hitl`, and adds it only for to-tickets' exceptions. Rerun `/hb:setup github` to refresh `.specs/issue-tracker.md`
+
 ## [5.0.0] - 2026-12-02
 
 `zoom-out` is now `sketch`. It picks the smallest visual that answers the question, from pseudocode to a single HTML page.
