@@ -20,7 +20,7 @@ Show the frame in five lines: the change, the alternative, who it affects, the a
 Spawn the three in **one message**, as general-purpose subagents, each with a fresh context window. Each brief is self-contained: the frame, the repo path (note a worktree), the artifact, its role below, and this contract:
 
 - **Read-only**: no edits, staging, commits, pushes, issues, comments, or messages.
-- ≤400 words. Every claim cites `file:line`, a command with its output, or a link.
+- Findings only, no narration. Every claim cites `file:line`, a command with its output, or a link.
 
 Brief with the artifact, never your own lean: a debater told the answer argues it. `--quick` → spawn only the skeptic and the investigator and skip round 2; the artifact's own case stands in for the advocate.
 

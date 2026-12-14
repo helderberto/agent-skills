@@ -30,7 +30,7 @@ A **flow** is a path through the skills. Most work runs along the **main flow**;
 
 Keep steps 2–4 in **one unbroken context window**, so the grill, the spec, and the tickets build on the same thinking. Each `/hb:build` can start fresh from its ticket: the ticket is self-contained. Run `/hb:retro` in the session it looks back on, before `/clear`.
 
-Past the window where the model still reasons sharply (~150k tokens), don't push on degraded: `/compact` at the nearest phase boundary.
+When answers start to lose the thread late in a long session, don't push on degraded: `/compact` at the nearest phase boundary.
 
 ### On-ramps
 

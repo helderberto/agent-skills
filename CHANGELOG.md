@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.1] - 2026-12-14
+
+A prompt audit against current models. Skills lose pressure language and fixed word caps that make current models overcorrect.
+
+### Fixed
+
+- `to-adr` sends repo conventions to `CODING_STANDARDS.md`, as `retro` does, not `CLAUDE.md`
+- `grill` looks small facts up itself and starts a subagent only for a wide search
+- `debug` drops its effort boosters; `create-skill` no longer advises louder words for weak ones
+- `code-review` and `debate` subagent briefs ask for findings only, without a word cap
+- `guide`, `to-doc` and `teach` drop a pinned token count, an incident aside and a hedge
+
 ## [5.1.0] - 2026-12-02
 
 Tickets say who can finish them. `to-tickets` labels each `agent-ready` or `hitl` and never mixes the two, so any agent runner can pick up the `agent-ready` ones.
