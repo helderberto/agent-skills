@@ -1,7 +1,7 @@
 ---
 name: to-adr
 effort: low
-description: Record an Architecture Decision Record (ADR) — 1–3 sentences on what was decided and why. Use when user says "create an ADR", "record this decision", or just made an architecturally significant choice. Don't use for forward-looking specs (/to-spec) or repo conventions (CLAUDE.md).
+description: Record an Architecture Decision Record (ADR) — 1–3 sentences on what was decided and why. Use when user says "create an ADR", "record this decision", or just made an architecturally significant choice. Don't use for forward-looking specs (/to-spec) or repo conventions (CODING_STANDARDS.md).
 ---
 
 # To ADR
@@ -85,7 +85,7 @@ An open ticket written before this decision may now ask for the opposite. Search
 
 > "We decided to use Prettier for formatting."
 
-Reversible in one PR. Not an ADR — that's a `.prettierrc` and maybe a line in CLAUDE.md.
+Reversible in one PR. Not an ADR — that's a `.prettierrc`.
 
 ❌ Reject — fails "surprising without context":
 
