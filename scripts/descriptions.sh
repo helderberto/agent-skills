@@ -8,22 +8,29 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-ruby -ryaml -e '
-  owners = Hash.new { |h, k| h[k] = [] }
-  bad = false
-  ARGV.each do |f|
-    skill = File.basename(File.dirname(f))
-    text = YAML.safe_load(File.read(f)[/\A---\n(.*?)^---$/m, 1])["description"].to_s
-    if text.length > 400
-      warn "#{f}: description is #{text.length} characters, over 400"
-      bad = true
-    end
-    text.scan(/"([^"]+)"/).flatten.uniq.each { |phrase| owners[phrase.downcase] << skill }
-  end
-  owners.each do |phrase, skills|
-    next if skills.size < 2
-    warn "\"#{phrase}\" triggers #{skills.join(" and ")}"
-    bad = true
-  end
-  exit(bad ? 1 : 0)
-' skills/*/SKILL.md
+fail=0
+
+for f in skills/*/SKILL.md; do
+  length=$(yq --front-matter=extract '.description // "" | length' "$f")
+  if [ "$length" -gt 400 ]; then
+    echo "$f: description is $length characters, over 400" >&2
+    fail=1
+  fi
+done
+
+shared=$(
+  for f in skills/*/SKILL.md; do
+    yq --front-matter=extract '.description // ""' "$f" |
+      { grep -oE '"[^"]+"' || true; } |
+      tr '[:upper:]' '[:lower:]' |
+      sort -u |
+      awk -v skill="$(basename "$(dirname "$f")")" '{ print $0 "\t" skill }'
+  done | awk -F'\t' '{ n[$1]++; owners[$1] = owners[$1] " " $2 } END { for (p in n) if (n[p] > 1) print p " triggers" owners[p] }'
+)
+
+if [ -n "$shared" ]; then
+  echo "$shared" >&2
+  fail=1
+fi
+
+exit "$fail"

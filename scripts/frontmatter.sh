@@ -11,15 +11,20 @@ cd "$(dirname "$0")/.."
 fail=0
 
 for f in skills/*/SKILL.md; do
-  ruby -ryaml -e '
-    yaml = File.read(ARGV[0])[/\A---\n(.*?)^---$/m, 1] || raise("no frontmatter")
-    YAML.safe_load(yaml)
-    keys = Psych.parse(yaml).root.children.each_slice(2).map { |k, _| k.value }
-    raise "repeated key" unless keys.uniq.size == keys.size
-  ' "$f" 2> /dev/null || {
-    echo "$f: frontmatter is not strict YAML or repeats a key (quote values that contain ': ')" >&2
+  if [ "$(head -1 "$f")" != --- ]; then
+    echo "$f: no frontmatter" >&2
     fail=1
-  }
+    continue
+  fi
+  if ! yq --front-matter=extract . "$f" > /dev/null 2>&1; then
+    echo "$f: frontmatter is not strict YAML (quote values that contain ': ')" >&2
+    fail=1
+  fi
+  repeated=$(sed -n '2,/^---$/p' "$f" | grep -oE '^[A-Za-z0-9_-]+:' | sort | uniq -d || true)
+  if [ -n "$repeated" ]; then
+    echo "$f: repeats $repeated" >&2
+    fail=1
+  fi
 done
 
 exit "$fail"
