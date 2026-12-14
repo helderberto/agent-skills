@@ -13,11 +13,13 @@ jq -e --slurpfile c .claude-plugin/plugin.json '.name == $c[0].name and .descrip
 bash scripts/tiers.test.sh
 bash scripts/frontmatter.test.sh
 bash scripts/refs.test.sh
+bash scripts/descriptions.test.sh
 bash scripts/version-bump.test.sh
 bash scripts/release-notes.test.sh
 bash scripts/tiers.sh
 bash scripts/frontmatter.sh
 bash scripts/refs.sh
+bash scripts/descriptions.sh
 bash scripts/version-bump.sh "${BASE_REF:-origin/main}"
 ! grep -nE '\]\(\.\./' skills/*/SKILL.md
 ! grep -rnE '\]\(\.\./\.\./' skills
