@@ -32,5 +32,6 @@ plant $'---\nname: s\ndescription: "Do this: that."\n---\n' && check 0 "quoted c
 plant $'---\nname: s\n---\nNote: fine.\n' && check 0 "colon in body only"
 plant $'---\nname: s\ndescription: Do this: that.\n---\n' && check 1 "unquoted colon-space"
 plant $'# S\n' && check 1 "no frontmatter"
+plant $'---\nname: s\ndescription: One.\ndescription: Two.\n---\n' && check 1 "repeated key"
 
 exit "$failed"
