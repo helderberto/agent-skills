@@ -53,7 +53,7 @@ Diagnose a misbehaving skill against these:
 - **Duplication** — the same meaning in two places. Keep one source of truth.
 - **Sediment** — stale layers that accumulate because adding feels safe and removing feels risky.
 - **Sprawl** — too long even when every line is live. Push reference into `references/`, split by variant.
-- **No-op** — a line the model already obeys. Delete it. A weak leading word (`be thorough`) is a no-op; the fix is a stronger word (`relentless`).
+- **No-op** — a line the model already obeys. Delete it. A weak leading word (`be thorough`) is a no-op; replace it with the completion criterion it stands for, not a louder word.
 - **Negation** — steering by prohibition; see Prompt the positive.
 
 ## Checklist

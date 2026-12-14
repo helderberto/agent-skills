@@ -39,7 +39,7 @@ Done when every claim has a fetched official source or a link to our raw data.
 
 ## 4. Check every number
 
-Re-read each number at its primary source before it goes on the page. Memory and bundled tables drift: one once said a cache read cost $0.20 when the pricing page said $0.10. A number you can't confirm → cut it, or keep it and list it as unverified in the report.
+Re-read each number at its primary source before it goes on the page: memory and bundled tables drift. A number you can't confirm → cut it, or keep it and list it as unverified in the report.
 
 Done when each number maps to a source read in this session.
 
